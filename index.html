@@ -7,7 +7,7 @@
 <meta name="description" content="A window that lists your certificates and lets you generate, import, export, sign, encrypt, decrypt and verify without touching a command line. Rust throughout, Slint for the GUI, Sequoia for OpenPGP.">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="assets/images/icon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon.png" sizes="32x32">
+<link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 <link rel="canonical" href="https://rpgp.app/">
 
@@ -19,7 +19,8 @@
 <meta property="og:description" content="Generate, import, export, sign, encrypt, decrypt and verify without touching a command line. Rust throughout. No webview, no Qt, no C++, no gpg subprocess.">
 <!-- Absolute on purpose: link scrapers fetch this without page context, so a
      relative path would resolve against nothing and the card would lose its
-     image. The only two places the domain is written down. -->
+     image. -->
+<meta property="og:url" content="https://rpgp.app/">
 <meta property="og:image" content="https://rpgp.app/assets/images/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -30,6 +31,7 @@
 <meta name="twitter:image" content="https://rpgp.app/assets/images/og.png">
 
 <link rel="preload" href="assets/fonts/geist-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 
@@ -42,6 +44,8 @@
     try {
         if (localStorage.getItem("rpgp-theme") === "light") {
             document.documentElement.classList.add("light");
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) { m.setAttribute("content", "#f5f6f9"); }
         }
     } catch (e) {
         /* No storage available. The stylesheet's dark default stands. */
@@ -68,10 +72,7 @@
     <symbol viewBox="0 0 24 24" id="i-arrow-out"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol>
     <symbol viewBox="0 0 24 24" id="i-refresh"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
     <symbol viewBox="0 0 24 24" id="i-certify"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol>
-    <symbol viewBox="0 0 24 24" id="i-revoke"><circle cx="12" cy="12" r="10"/><path d="M4.929 4.929 19.07 19.071"/></symbol>
-    <symbol viewBox="0 0 24 24" id="i-introducer"><path d="m16 11 2 2 4-4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></symbol>
     <symbol viewBox="0 0 24 24" id="i-check"><path d="M20 6 9 17l-5-5"/></symbol>
-    <symbol viewBox="0 0 24 24" id="i-cross"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
     <symbol viewBox="0 0 24 24" id="i-chevron-down"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol viewBox="0 0 24 24" id="i-link"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
     <symbol viewBox="0 0 24 24" id="i-file"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
@@ -84,7 +85,7 @@
 
 <header class="site-head" id="siteHead">
   <div class="wrap head-inner">
-    <a class="brand" href="/" aria-label="rPGP, home">
+    <a class="brand" href="./" aria-label="rPGP, home">
       <svg class="ico ico-24" aria-hidden="true"><use href="#i-shield"/></svg>
       <span class="brand-word">rPGP</span>
     </a>
@@ -98,7 +99,7 @@
 
     <div class="head-actions">
       <button class="btn btn-ghost btn-icon" id="theme-toggle" type="button" hidden
-              aria-pressed="false" aria-label="Switch to the dark theme">
+              aria-pressed="true" aria-label="Dark theme">
         <svg class="ico ico-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
         <svg class="ico ico-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
       </button>
@@ -128,7 +129,7 @@
     <p class="hero-stack">
       Rust throughout · Slint for the GUI · Sequoia for OpenPGP<br>
       <span class="negations">
-        <span>no webview</span><span>no Qt</span><span>no C++</span><span>no <code>gpg</code> subprocess</span>
+        <span>no webview</span> <span>no Qt</span> <span>no C++</span> <span>no <code>gpg</code> subprocess</span>
       </span>
     </p>
 
@@ -208,7 +209,7 @@
                   <span class="cert-mail">ada@analytical.engine</span>
                 </span>
                 <span class="cert-meta">
-                  <span class="pills"><span class="pill pill-ok"><svg class="ico" aria-hidden="true"><use href="#i-certify"/></svg>verified</span><span class="pill pill-accent"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg>secret key</span><span class="pill pill-ok">valid</span></span>
+                  <span class="pills"><span class="pill pill-ok"><svg class="ico" aria-hidden="true"><use href="#i-certify"/></svg>verified</span> <span class="pill pill-accent"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg>secret key</span> <span class="pill pill-ok">valid</span></span>
                   <span class="cert-caps">CSE · until 2028-08-10</span>
                 </span>
               </li>
@@ -219,7 +220,7 @@
                   <span class="cert-mail">grace@navy.mil</span>
                 </span>
                 <span class="cert-meta">
-                  <span class="pills"><span class="pill pill-ok"><svg class="ico" aria-hidden="true"><use href="#i-certify"/></svg>verified</span><span class="pill pill-accent"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg>secret key</span><span class="pill pill-ok">valid</span></span>
+                  <span class="pills"><span class="pill pill-ok"><svg class="ico" aria-hidden="true"><use href="#i-certify"/></svg>verified</span> <span class="pill pill-accent"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg>secret key</span> <span class="pill pill-ok">valid</span></span>
                   <span class="cert-caps">CSE · until 2028-08-10</span>
                 </span>
               </li>
@@ -230,7 +231,7 @@
                   <span class="cert-mail">alan@bletchley.uk</span>
                 </span>
                 <span class="cert-meta">
-                  <span class="pills"><span class="pill pill-ok"><svg class="ico" aria-hidden="true"><use href="#i-certify"/></svg>verified</span><span class="pill pill-ok">valid</span></span>
+                  <span class="pills"><span class="pill pill-ok"><svg class="ico" aria-hidden="true"><use href="#i-certify"/></svg>verified</span> <span class="pill pill-ok">valid</span></span>
                   <span class="cert-caps">CSE · until 2028-08-10</span>
                 </span>
               </li>
@@ -241,7 +242,7 @@
                   <span class="cert-mail">barbara@substitution.org</span>
                 </span>
                 <span class="cert-meta">
-                  <span class="pills"><span class="pill pill-ok"><svg class="ico" aria-hidden="true"><use href="#i-certify"/></svg>verified</span><span class="pill pill-ok">valid</span></span>
+                  <span class="pills"><span class="pill pill-ok"><svg class="ico" aria-hidden="true"><use href="#i-certify"/></svg>verified</span> <span class="pill pill-ok">valid</span></span>
                   <span class="cert-caps">CSE · until 2028-08-10</span>
                 </span>
               </li>
@@ -252,7 +253,7 @@
                   <span class="cert-mail">katherine@nasa.gov</span>
                 </span>
                 <span class="cert-meta">
-                  <span class="pills"><span class="pill pill-ok"><svg class="ico" aria-hidden="true"><use href="#i-certify"/></svg>verified</span><span class="pill pill-ok">valid</span></span>
+                  <span class="pills"><span class="pill pill-ok"><svg class="ico" aria-hidden="true"><use href="#i-certify"/></svg>verified</span> <span class="pill pill-ok">valid</span></span>
                   <span class="cert-caps">CSE · until 2028-08-10</span>
                 </span>
               </li>
@@ -263,7 +264,7 @@
                   <span class="cert-mail">radia@spanning.tree</span>
                 </span>
                 <span class="cert-meta">
-                  <span class="pills"><span class="pill pill-warn"><svg class="ico" aria-hidden="true"><use href="#i-certify"/></svg>partly verified</span><span class="pill pill-ok">valid</span></span>
+                  <span class="pills"><span class="pill pill-warn"><svg class="ico" aria-hidden="true"><use href="#i-certify"/></svg>partly verified</span> <span class="pill pill-ok">valid</span></span>
                   <span class="cert-caps">CSE · until 2028-08-10</span>
                 </span>
               </li>
@@ -276,8 +277,7 @@
                 <span class="cert-meta">
                   <span class="pills"><span class="pill pill-ok">valid</span></span>
                   <span class="cert-caps">CSE · until 2028-08-10</span>
-                </span>
-                <span class="visually-hidden">not authenticated</span>
+                </span> <span class="visually-hidden">not authenticated</span>
               </li>
             </ul>
               <div class="details" id="details">
@@ -307,7 +307,7 @@
                   <p class="section-label">TRUST</p>
                   <p class="trust-line">The web of trust confirms this identity.</p>
                   <span class="check is-checked is-disabled">
-                    <span class="box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Trust root</span>
+                    <span class="box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Trust root<span class="visually-hidden"> (checked)</span></span>
                   <p class="trust-note">Your own keys are always trust roots.</p>
               </div>
             </div>
@@ -333,7 +333,7 @@
 
     <div class="two-up">
       <article class="card">
-        <div class="pills"><span class="pill pill-ok">valid</span><span class="pill pill-warn">expired</span><span class="pill pill-danger">revoked</span></div>
+        <div class="pills"><span class="pill pill-ok">valid</span> <span class="pill pill-warn">expired</span> <span class="pill pill-danger">revoked</span></div>
         <h3>Validity</h3>
         <p>
           Is the certificate internally sound? Self-signatures check out, not
@@ -357,9 +357,9 @@
 
     <!-- The demo store's actual trust graph. Same people as the window above,
          and the same monogram tints, because they are the same certificates. -->
-    <figure class="graph-figure">
+    <figure class="graph-figure" tabindex="0">
       <svg class="graph" viewBox="0 0 680 350" role="img"
-           aria-labelledby="graph-title graph-desc">
+           aria-labelledby="graph-title" aria-describedby="graph-desc">
         <title id="graph-title">The demo store's web of trust</title>
         <desc id="graph-desc">
           Ada and Grace hold their own secret keys, so they are trust roots.
@@ -562,9 +562,9 @@
           bytes rather than its name. Secret keys still need exporting, since
           GnuPG keeps them in gpg-agent's own format:
         </p>
-        <div class="cmd cmd-block" data-copy="gpg --export-secret-keys --armor > /tmp/rpgp-secret.asc">
-          <code>gpg --export-secret-keys --armor &gt; /tmp/rpgp-secret.asc</code>
-          <button class="copy" type="button" aria-label="Copy the export command">
+        <div class="cmd cmd-block" data-copy="(umask 077 &amp;&amp; gpg --export-secret-keys --armor -o ~/rpgp-secret.asc)">
+          <code>(umask 077 &amp;&amp; gpg --export-secret-keys --armor -o ~/rpgp-secret.asc)</code>
+          <button class="copy" type="button" hidden aria-label="Copy the export command">
             <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>
           </button>
         </div>
@@ -594,7 +594,7 @@
       <a class="btn btn-primary btn-lg" href="https://github.com/jzbz/rpgp/releases/latest">
         <svg class="ico" aria-hidden="true"><use href="#i-arrow-in"/></svg>Download
       </a>
-      <a class="btn btn-lg" href="https://github.com/jzbz/rpgp/releases/latest">
+      <a class="btn btn-lg" href="https://github.com/jzbz/rpgp/releases">
         Every file<svg class="ico" aria-hidden="true"><use href="#i-link"/></svg>
       </a>
     </div>
@@ -606,7 +606,7 @@
 
     <div class="cmd cmd-block" data-copy="flatpak install ./rpgp-*.flatpak">
       <code>flatpak install ./rpgp-*.flatpak</code>
-      <button class="copy" type="button" aria-label="Copy the Flatpak install command">
+      <button class="copy" type="button" hidden aria-label="Copy the Flatpak install command">
         <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>
       </button>
     </div>
@@ -618,7 +618,7 @@
 
     <div class="cmd cmd-block" data-copy="brew install --cask jzbz/tap/rpgp">
       <code>brew install --cask jzbz/tap/rpgp</code>
-      <button class="copy" type="button" aria-label="Copy the Homebrew install command">
+      <button class="copy" type="button" hidden aria-label="Copy the Homebrew install command">
         <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>
       </button>
     </div>
@@ -630,7 +630,7 @@
 
     <div class="cmd cmd-block" data-copy="winget install jzbz.rPGP">
       <code>winget install jzbz.rPGP</code>
-      <button class="copy" type="button" aria-label="Copy the winget install command">
+      <button class="copy" type="button" hidden aria-label="Copy the winget install command">
         <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>
       </button>
     </div>
@@ -641,9 +641,9 @@
       trusting any of this:
     </p>
 
-    <div class="cmd cmd-block cmd-dim" data-copy="gpg --verify SHA256SUMS.asc SHA256SUMS &amp;&amp; sha256sum -c SHA256SUMS">
-      <code>gpg --verify SHA256SUMS.asc SHA256SUMS &amp;&amp; sha256sum -c SHA256SUMS</code>
-      <button class="copy" type="button" aria-label="Copy the verification command">
+    <div class="cmd cmd-block cmd-dim" data-copy="gpg --verify SHA256SUMS.asc SHA256SUMS &amp;&amp; sha256sum -c --ignore-missing SHA256SUMS">
+      <code>gpg --verify SHA256SUMS.asc SHA256SUMS &amp;&amp; sha256sum -c --ignore-missing SHA256SUMS</code>
+      <button class="copy" type="button" hidden aria-label="Copy the verification command">
         <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>
       </button>
     </div>
@@ -658,7 +658,7 @@
 
     <div class="cmd cmd-block" data-copy="cargo run -p rpgp-gui">
       <code>cargo run -p rpgp-gui</code>
-      <button class="copy" type="button" aria-label="Copy the build command">
+      <button class="copy" type="button" hidden aria-label="Copy the build command">
         <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>
       </button>
     </div>
@@ -671,7 +671,7 @@
 
     <div class="cmd cmd-block cmd-dim" data-copy="cargo run -p rpgp-core --example seed-demo-store -- /tmp/rpgp-demo">
       <code>cargo run -p rpgp-core --example seed-demo-store -- /tmp/rpgp-demo</code>
-      <button class="copy" type="button" aria-label="Copy the demo store command">
+      <button class="copy" type="button" hidden aria-label="Copy the demo store command">
         <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>
       </button>
     </div>
@@ -697,6 +697,6 @@
   </div>
 </footer>
 
-<script src="assets/main.js"></script>
+<script src="assets/main.js" defer></script>
 </body>
 </html>

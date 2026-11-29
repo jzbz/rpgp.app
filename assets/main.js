@@ -20,7 +20,7 @@
     try {
         stored = localStorage.getItem("rpgp-theme");
     } catch (e) {
-        /* Private mode, or storage disabled. Follow the system and move on. */
+        /* Private mode, or storage disabled. The dark default stands. */
     }
 
     /* Reflect the theme on the control, including before anybody has chosen
@@ -30,10 +30,7 @@
         var button = document.getElementById("theme-toggle");
         if (!button) { return; }
         button.setAttribute("aria-pressed", String(theme === "dark"));
-        button.setAttribute(
-            "aria-label",
-            theme === "dark" ? "Switch to the light theme" : "Switch to the dark theme"
-        );
+        button.setAttribute("aria-label", "Dark theme");
     }
 
     function apply(theme) {
@@ -65,9 +62,10 @@
         return root.classList.contains("light") ? "light" : "dark";
     }
 
-    /* No stored choice means the stylesheet's own default — dark — stands, so
-       there is nothing to stamp; the control just has to describe it. */
-    if (stored) { apply(stored); } else { syncButton("dark"); }
+    /* The head script already stamped `.light` and `theme-color` if stored;
+       here we only sync the toggle button without forcing a load-time reflow. */
+    if (stored !== "light" && stored !== "dark") { stored = null; }
+    syncButton(current());
 
     var toggle = document.getElementById("theme-toggle");
     if (toggle) {
@@ -111,10 +109,12 @@
 
     document.querySelectorAll(".cmd").forEach(function (cmd) {
         var button = cmd.querySelector(".copy");
-        if (!button || !navigator.clipboard) {
-            if (button) { button.remove(); }
+        if (!button) { return; }
+        if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
+            button.remove();
             return;
         }
+        button.hidden = false;
         var use = button.querySelector("use");
         var timer = null;
         button.addEventListener("click", function () {
@@ -126,6 +126,7 @@
                 timer = setTimeout(function () {
                     cmd.classList.remove("is-copied");
                     use.setAttribute("href", "#i-file");
+                    announce("");
                 }, 1600);
             }, function () {
                 /* Clipboard refused. Say so rather than failing silently: the
@@ -209,14 +210,19 @@
         return name.split(" ").slice(0, 2).map(function (p) { return p[0]; }).join("");
     }
 
-    function fieldRow(label, value) {
-        return '<div class="field-row"><dt>' + label + "</dt>" +
-            '<dd class="mono">' + value + "</dd></div>";
+    function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c];
+        });
     }
 
-    function icon(id, cls) {
-        return '<svg class="ico' + (cls ? " " + cls : "") + '" aria-hidden="true">' +
-            '<use href="#' + id + '"/></svg>';
+    function fieldRow(label, value) {
+        return '<div class="field-row"><dt>' + esc(label) + "</dt>" +
+            '<dd class="mono">' + esc(value) + "</dd></div>";
+    }
+
+    function icon(id) {
+        return '<svg class="ico" aria-hidden="true"><use href="#' + esc(id) + '"/></svg>';
     }
 
     /* The app's TRUST section is one sentence chosen by authentication
@@ -231,12 +237,6 @@
         return "Nothing vouches for this identity yet.";
     }
 
-    function authPill(cert) {
-        if (cert.auth === "unverified") { return ""; }
-        var tone = cert.auth === "verified" ? "pill-ok" : "pill-warn";
-        return '<span class="pill ' + tone + '">' + icon("i-certify") + cert.auth + "</span>";
-    }
-
     function secretPill(cert) {
         return cert.secret
             ? '<span class="pill pill-accent">' + icon("i-key") + "secret key</span>"
@@ -249,50 +249,22 @@
 
     var selected = 0;
 
-    function renderList() {
-        list.innerHTML = CERTS.map(function (cert, i) {
-            return '' +
-                '<li class="cert-row" role="option" data-index="' + i + '"' +
-                ' aria-selected="' + (i === selected) + '" tabindex="' + (i === selected ? 0 : -1) + '">' +
-                    '<span class="monogram" aria-hidden="true" style="--tint: var(--mono-' + cert.tint + ')">' +
-                        initials(cert.name) +
-                    "</span>" +
-                    '<span class="cert-id">' +
-                        '<span class="cert-name">' + cert.name + "</span>" +
-                        '<span class="cert-mail">' + cert.email + "</span>" +
-                    "</span>" +
-                    '<span class="cert-meta">' +
-                        '<span class="pills">' + authPill(cert) + secretPill(cert) +
-                            '<span class="pill pill-ok">valid</span>' +
-                        "</span>" +
-                        '<span class="cert-caps">CSE · until ' + EXPIRES + '</span>' +
-                    "</span>" +
-                    /* An absent pill is meaningful to a sighted reader and
-                       silent to everyone else, so the one case with no pill
-                       says so. The others would only be read twice. */
-                    (cert.auth === "unverified"
-                        ? '<span class="visually-hidden">not authenticated</span>'
-                        : "") +
-                "</li>";
-        }).join("");
-    }
-
     function renderDetails() {
         var cert = CERTS[selected];
         var root = cert.secret;
+        var pills = ['<span class="pill pill-ok">valid</span>'];
+        if (cert.secret) { pills.push(secretPill(cert)); }
         details.innerHTML = '' +
             '<div class="details-head">' +
                 '<span class="monogram monogram-lg" aria-hidden="true" style="--tint: var(--mono-' + cert.tint + ')">' +
-                    initials(cert.name) +
+                    esc(initials(cert.name)) +
                 "</span>" +
                 '<span class="details-id">' +
-                    '<span class="details-name">' + cert.name + "</span>" +
-                    '<span class="details-mail">' + cert.email + "</span>" +
+                    '<span class="details-name">' + esc(cert.name) + "</span>" +
+                    '<span class="details-mail">' + esc(cert.email) + "</span>" +
                 "</span>" +
             "</div>" +
-            '<div class="pills">' +
-                '<span class="pill pill-ok">valid</span>' + secretPill(cert) +
-            "</div>" +
+            '<div class="pills">' + pills.join(" ") + "</div>" +
             '<div class="divider"></div>' +
             '<p class="section-label">CERTIFICATE</p>' +
             "<dl>" +
@@ -302,13 +274,15 @@
                 fieldRow("Created", CREATED) +
                 fieldRow("Expires", EXPIRES) +
                 fieldRow("Usage", "CSE") +
-                fieldRow("User IDs", cert.name + " &lt;" + cert.email + "&gt;") +
+                fieldRow("User IDs", cert.name + " <" + cert.email + ">") +
             "</dl>" +
             '<div class="divider"></div>' +
             '<p class="section-label">TRUST</p>' +
-            '<p class="trust-line">' + trustLine(cert.auth) + "</p>" +
+            '<p class="trust-line">' + esc(trustLine(cert.auth)) + "</p>" +
             '<span class="check' + (root ? " is-checked is-disabled" : "") + '">' +
-                '<span class="box">' + icon("i-check") + "</span>Trust root</span>" +
+                '<span class="box">' + icon("i-check") + "</span>Trust root" +
+                '<span class="visually-hidden"> (' + (root ? "checked" : "unchecked") + ")</span>" +
+            "</span>" +
             '<p class="trust-note">' +
                 (root
                     ? "Your own keys are always trust roots."
@@ -317,13 +291,24 @@
     }
 
     function select(index, focus) {
-        selected = index;
-        renderList();
-        renderDetails();
-        if (focus) {
-            var row = list.querySelector('[data-index="' + index + '"]');
-            if (row) { row.focus(); }
+        if (index === selected && focus) {
+            var currentRow = list.children[selected];
+            if (currentRow) { currentRow.focus(); }
+            return;
         }
+        var prevRow = list.children[selected];
+        if (prevRow) {
+            prevRow.setAttribute("aria-selected", "false");
+            prevRow.tabIndex = -1;
+        }
+        selected = index;
+        var nextRow = list.children[selected];
+        if (nextRow) {
+            nextRow.setAttribute("aria-selected", "true");
+            nextRow.tabIndex = 0;
+            if (focus) { nextRow.focus(); }
+        }
+        renderDetails();
     }
 
     list.addEventListener("click", function (event) {
@@ -343,7 +328,4 @@
             select(next, true);
         }
     });
-
-    renderList();
-    renderDetails();
 }());

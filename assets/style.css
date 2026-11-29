@@ -62,19 +62,18 @@
    control opts out into `.light`, and that choice is remembered — so this is
    a starting point, not something imposed on a visitor who says otherwise. */
 :root {
+    color-scheme: dark;
     --bg: #131519;
     --surface: #1a1d23;
     --surface-sunken: #16181d;
     --hover: #ffffff0d;
-    --pressed: #ffffff1a;
     --selected: #6f8dff24;
     --border: #272b33;
     --border-strong: #363c47;
-    --scrim: #000000b8;
 
     --text: #e8eaef;
     --text-dim: #99a1b0;
-    --text-faint: #6b7385;
+    --text-faint: #818a9c;
 
     --accent: #6f8dff;
     --accent-hover: #86a0ff;
@@ -138,21 +137,20 @@
 
 /* Chosen from the theme control only. */
 :root.light {
+    color-scheme: light;
     /* Surfaces, back to front. */
     --bg: #f5f6f9;
     --surface: #ffffff;
     --surface-sunken: #eef0f4;
     --hover: #0000000a;
-    --pressed: #00000014;
     --selected: #3457dc14;
     --border: #e4e7ee;
     --border-strong: #ccd2de;
-    --scrim: #1b1f2799;
 
     /* Ink. */
     --text: #161a21;
     --text-dim: #5c6470;
-    --text-faint: #8b93a0;
+    --text-faint: #626a77;
 
     /* Accent. */
     --accent: #3457dc;
@@ -161,12 +159,12 @@
     --accent-soft: #3457dc14;
 
     /* Status. Each has a soft companion for pill backgrounds. */
-    --ok: #0f7a58;
-    --ok-soft: #0f7a5814;
-    --warn: #9a5c08;
-    --warn-soft: #9a5c0814;
-    --danger: #c22a46;
-    --danger-soft: #c22a4614;
+    --ok: #0c6e4f;
+    --ok-soft: #0c6e4f14;
+    --warn: #885005;
+    --warn-soft: #88500514;
+    --danger: #b6223e;
+    --danger-soft: #b6223e14;
 
     /* Monogram tints, indexed by a hash of the fingerprint so a certificate
        keeps the same colour between sessions. */
@@ -230,7 +228,7 @@ body {
     text-rendering: optimizeLegibility;
 }
 
-h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; }
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
@@ -356,7 +354,6 @@ code, kbd, samp, pre { font-family: var(--mono); font-synthesis: none; }
     font: inherit;
     font-size: var(--t-md);
     text-align: left;
-    transition: background var(--fast), color var(--fast);
 }
 .rail-item .ico { color: var(--text-dim); }
 .rail-item.is-active {
@@ -560,7 +557,8 @@ code, kbd, samp, pre { font-family: var(--mono); font-synthesis: none; }
 .pill-ok { background: var(--ok-soft); color: var(--ok); }
 .pill-warn { background: var(--warn-soft); color: var(--warn); }
 .pill-danger { background: var(--danger-soft); color: var(--danger); }
-.pill-accent { background: var(--accent-soft); color: var(--accent); }
+.pill-accent { background: var(--accent-soft); color: var(--accent-hover); }
+:root.light .pill-accent { color: var(--accent); }
 
 /* The app's status bar: main.rs builds this string as
    "{total} certificate(s), {mine} with a secret key". */
@@ -744,12 +742,12 @@ code, kbd, samp, pre { font-family: var(--mono); font-synthesis: none; }
     color: var(--text-dim);
     font-size: var(--t-md);
     text-decoration: none;
+    white-space: nowrap;
     transition: color var(--fast);
 }
 .head-nav a:hover { color: var(--text); }
 
 .head-actions { display: flex; align-items: center; gap: var(--s2); flex: none; }
-.head-actions .btn { text-decoration: none; }
 
 #theme-toggle { cursor: pointer; }
 .ico-moon { display: none; }
@@ -812,9 +810,9 @@ code, kbd, samp, pre { font-family: var(--mono); font-synthesis: none; }
     gap: var(--s3);
     margin-top: var(--s6);
 }
-.btn-lg { height: 40px; padding: 0 var(--s4); font-size: var(--t-lg); text-decoration: none; }
+.btn-lg { height: 40px; padding: 0 var(--s4); font-size: var(--t-lg); }
 a.btn { text-decoration: none; }
-a.btn:hover { background: var(--hover); }
+a.btn:hover, button.btn:hover { background: var(--hover); color: var(--text); }
 a.btn-primary:hover { background: var(--accent-hover); color: var(--accent-ink); }
 
 /* copyable command, borrowing the app's FieldRow affordance */
@@ -877,6 +875,7 @@ a.btn-primary:hover { background: var(--accent-hover); color: var(--accent-ink);
     line-height: 1.15;
     letter-spacing: -0.02em;
 }
+.band .h2-ish,
 .h2-ish { margin-top: var(--s3); font-size: var(--t-xl); font-weight: var(--w-bold); line-height: 1.3; }
 .band .section-label { padding: 0; }
 
@@ -919,7 +918,7 @@ a.btn-primary:hover { background: var(--accent-hover); color: var(--accent-ink);
 }
 .band-sunken .card { background: var(--bg); }
 .card h3 { margin-top: var(--s3); font-size: var(--t-xl); font-weight: var(--w-bold); }
-.card p, .two-up p { margin-top: var(--s3); font-size: var(--t-md); line-height: 1.7; color: var(--text-dim); }
+.card p, .two-up p:not(.section-label) { margin-top: var(--s3); font-size: var(--t-md); line-height: 1.7; color: var(--text-dim); }
 .two-up .section-label { padding: 0; }
 
 .pullquote {
@@ -994,7 +993,7 @@ code {
 
 /* colophon */
 .colophon { padding: 64px 0; background: var(--surface-sunken); border-top: 1px solid var(--border); }
-.colophon-inner { display: flex; align-items: center; }
+.colophon-inner { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s4); }
 .colophon p { margin-top: var(--s2); font-size: var(--t-sm); line-height: 1.7; color: var(--text-dim); }
 .colophon-brand { color: var(--accent); }
 .colophon-brand .wordmark { font-size: var(--t-2xl); vertical-align: middle; margin-left: var(--s2); }
@@ -1010,19 +1009,22 @@ code {
     .window-section { padding-bottom: 64px; }
     .two-up { grid-template-columns: 1fr; gap: var(--s4); }
     .two-up-uneven { gap: var(--s6); }
-    .colophon-inner { gap: var(--s4); }
     .flow-bracket { display: none; }
 }
 
-@media (max-width: 560px) {
-    /* Below this there is no room for it beside the wordmark and the two
-       controls; the sections are still reachable by scrolling. */
+@media (max-width: 720px) {
+    /* Below this there is no room for it beside the wordmark and the controls;
+       the sections are still reachable by scrolling. */
     .head-nav { display: none; }
+    .head-actions { margin-left: auto; }
+}
+
+@media (max-width: 560px) {
     .wrap, .wrap-wide { padding: 0 var(--s4); }
     .hero-actions { gap: var(--s2); }
-    .hero-actions .btn-lg, .hero-actions .cmd { width: 100%; justify-content: center; }
+    .hero-actions .btn-lg { width: 100%; justify-content: center; }
     .flow-nodes { flex-direction: column; align-items: flex-start; gap: var(--s2); }
-    .flow-nodes .arrow { width: 1px; height: 24px; transform: none; margin-left: var(--s5); }
+    .flow-nodes .arrow { width: 1px; height: 24px; margin-left: var(--s5); }
     .flow-nodes .arrow::after {
         right: auto; top: auto; left: -3px; bottom: 0;
         border-left: 3.5px solid transparent;
@@ -1030,6 +1032,13 @@ code {
         border-top: 5px solid var(--border-strong);
         border-bottom: 0;
     }
+}
+
+@media (max-width: 420px) {
+    .head-inner { gap: var(--s2); }
+    .head-actions { gap: 6px; }
+    .head-actions .btn { padding: 0 10px; font-size: 12px; }
+    .head-actions .btn-icon { width: 32px; padding: 0; }
 }
 
 /* ---------------------------------------------- the demo trust graph
@@ -1114,6 +1123,7 @@ code {
     /* Printing is monochrome and paginated: force the light palette, drop the
        chrome, and let the window and the graph fall where they may. */
     :root, :root.light {
+        color-scheme: light;
         --bg: #ffffff;
         --surface: #ffffff;
         --surface-sunken: #ffffff;
@@ -1123,19 +1133,39 @@ code {
         --border: #bbbbbb;
         --border-strong: #888888;
         --accent: #00008b;
-        --accent-ink: #ffffff;
+        --accent-ink: #000000;
+        --accent-soft: #00008b14;
+        --ok: #0c6e4f;
+        --ok-soft: #0c6e4f14;
+        --warn: #885005;
+        --warn-soft: #88500514;
+        --danger: #b6223e;
+        --danger-soft: #b6223e14;
+        --mono-0: #3457dc;
+        --mono-1: #0c6e4f;
+        --mono-2: #885005;
+        --mono-3: #b6223e;
+        --mono-4: #7c4dd0;
+        --mono-5: #0d6d80;
         --hover: transparent;
     }
 
-    .site-head, .skip, #theme-toggle { display: none; }
+    .site-head, .skip, #theme-toggle, .cmd .copy { display: none; }
     .win { box-shadow: none; }
     .band { padding: 24px 0; border-top: 1px solid var(--border); }
     .hero { padding-top: 0; }
-    .graph-figure { overflow: visible; }
+    .graph-figure, .table-wrap { overflow: visible; }
+    .policy table { min-width: 0; }
 
-    /* Break pages between sections rather than through them. */
-    section { break-inside: avoid-page; }
-    h1, h2, h3 { break-after: avoid-page; }
+    /* Break pages inside large prose sections, avoiding breaks inside cards/figures/tables. */
+    .card, .differs, .table-wrap, .graph-figure, .flow { break-inside: avoid-page; }
+    h1, h2, h3, h4 { break-after: avoid-page; }
+    .btn-primary {
+        border-color: var(--border-strong);
+        background: transparent;
+        color: var(--text);
+    }
+    a.btn { white-space: normal; }
 
     /* A printed link that only says "GitHub" is useless. */
     main a[href^="http"]::after {
@@ -1159,15 +1189,11 @@ code {
 
 .divider-spaced { margin: var(--s6) 0; }
 
-/* Footer links, sitting to the right of the brand. Written in this file's own
-   tokens rather than lifted from azzurro.blue, which names them differently
-   (--dim and --t-body there, --text-dim and --t-sm here); pasting that rule
-   across would have referenced variables this stylesheet does not define, and
-   the links would have rendered unstyled. */
-.colophon-inner { flex-wrap: wrap; gap: var(--s4); }
+/* Footer links, sitting to the right of the brand. */
 .colophon-links { display: flex; flex-wrap: wrap; gap: var(--s5); margin-left: auto; font-size: var(--t-sm); }
 .colophon-links a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--text-dim); }
-.colophon-links a:hover { color: var(--text); text-decoration: underline; }
+.colophon-links a:hover,
+.colophon-links a[aria-current="page"] { color: var(--text); text-decoration: underline; }
 .colophon-links .ico { width: 13px; height: 13px; }
 
 /* -------------------------------------------------------- privacy page

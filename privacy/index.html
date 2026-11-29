@@ -7,7 +7,7 @@
 <meta name="description" content="What rPGP stores on your computer, what it sends when you look up or publish a certificate, and what it never does.">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="../assets/images/icon.svg" type="image/svg+xml">
-<link rel="icon" href="../favicon.png" sizes="32x32">
+<link rel="icon" href="../favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
 <link rel="canonical" href="https://rpgp.app/privacy/">
 
@@ -17,8 +17,19 @@
 <meta property="og:site_name" content="rPGP">
 <meta property="og:title" content="rPGP — privacy">
 <meta property="og:description" content="What rPGP stores on your computer, what it sends when you look up or publish a certificate, and what it never does.">
+<meta property="og:url" content="https://rpgp.app/privacy/">
+<meta property="og:image" content="https://rpgp.app/assets/images/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="rPGP — your certificates, in a window. An OpenPGP certificate manager for Linux, macOS and Windows, shown as a window listing certificates with verified and partly verified badges.">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rpgp.app/assets/images/og.png">
+<meta name="twitter:image:alt" content="rPGP — your certificates, in a window. An OpenPGP certificate manager for Linux, macOS and Windows, shown as a window listing certificates with verified and partly verified badges.">
 
 <link rel="preload" href="../assets/fonts/geist-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/geist-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/geo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
 
@@ -29,6 +40,8 @@
     try {
         if (localStorage.getItem("rpgp-theme") === "light") {
             document.documentElement.classList.add("light");
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) { m.setAttribute("content", "#f5f6f9"); }
         }
     } catch (e) {
         /* No storage available. The stylesheet's dark default stands. */
@@ -65,7 +78,7 @@
 
     <div class="head-actions">
       <button class="btn btn-ghost btn-icon" id="theme-toggle" type="button" hidden
-              aria-pressed="false" aria-label="Switch to the dark theme">
+              aria-pressed="true" aria-label="Dark theme">
         <svg class="ico ico-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
         <svg class="ico ico-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
       </button>
@@ -172,10 +185,10 @@
       keys and everything else.
     </p>
 
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Storage locations by platform">
       <table>
         <thead>
-          <tr><th scope="col"></th><th scope="col">Certificates</th><th scope="col">Secret keys and rPGP's own files</th></tr>
+          <tr><th scope="col"><span class="visually-hidden">Platform</span></th><th scope="col">Certificates</th><th scope="col">Secret keys and rPGP's own files</th></tr>
         </thead>
         <tbody>
           <tr>
@@ -896,6 +909,6 @@ https://example.org/.well-known/openpgpkey/hu/&lt;hash&gt;?l=alice</pre>
   </div>
 </footer>
 
-<script src="../assets/main.js"></script>
+<script src="../assets/main.js" defer></script>
 </body>
 </html>
