@@ -40,7 +40,7 @@
 
   <g font-family="Geist, sans-serif" font-size="23" fill="#99a1b0">
     <text x="80" y="358">An OpenPGP certificate manager</text>
-    <text x="80" y="390">for Linux and macOS.</text>
+    <text x="80" y="390">for Linux, macOS and Windows.</text>
   </g>
 
   <text x="80" y="452" font-family="Source Code Pro, monospace" font-size="18"
