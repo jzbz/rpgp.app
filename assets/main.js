@@ -51,7 +51,7 @@
 
         /* Keep the browser chrome on the same palette as the page. */
         if (themeColor) {
-            themeColor.setAttribute("content", theme === "light" ? "#f5f6f9" : "#131519");
+            themeColor.setAttribute("content", theme === "light" ? "#f2f2ef" : "#0c0e11");
         }
 
         syncButton(theme);
@@ -155,43 +155,50 @@
             name: "Ada Lovelace", email: "ada@analytical.engine",
             fp: "4E342E8EFC1F755FF26F929642851AE32ED6D571D110941430396EE231C6789D",
             type: "Ed25519", secret: true, tint: 0,
-            auth: "verified"
+            auth: "verified",
+            certs: []
         },
         {
             name: "Grace Hopper", email: "grace@navy.mil",
             fp: "13B4B9DB2E7036BF708E51D5767EA43057B7144F00C61FA41541E82788BDF143",
             type: "RSA", secret: true, tint: 1,
-            auth: "verified"
+            auth: "verified",
+            certs: []
         },
         {
             name: "Alan Turing", email: "alan@bletchley.uk",
             fp: "118306222A5C670A19933CE2F7B7DD5D38F75D08C02711A21E86C98F64D4F4D9",
             type: "Ed25519", secret: false, tint: 2,
-            auth: "verified"
+            auth: "verified",
+            certs: [{ who: "Ada Lovelace <ada@analytical.engine> (you)", detail: "full · publishable · 2026-08-11" }]
         },
         {
             name: "Barbara Liskov", email: "barbara@substitution.org",
             fp: "E7F9BD949327F82BBA66CF51709BC252CB9454BCDAE8513AC8B3B895E3B99F89",
             type: "Ed25519", secret: false, tint: 3,
-            auth: "verified"
+            auth: "verified",
+            certs: [{ who: "Ada Lovelace <ada@analytical.engine> (you)", detail: "full · introducer · publishable · 2026-08-11" }]
         },
         {
             name: "Katherine Johnson", email: "katherine@nasa.gov",
             fp: "C1BFF3BED5E3ADA485575632D894498694987FB3FC36C6DD8374FC4B87F1CE63",
             type: "Ed25519", secret: false, tint: 4,
-            auth: "verified"
+            auth: "verified",
+            certs: [{ who: "Barbara Liskov <barbara@substitution.org>", detail: "full · publishable · 2026-08-11" }]
         },
         {
             name: "Radia Perlman", email: "radia@spanning.tree",
             fp: "C380A4E2DC37BB5DF0EF1A1EF5248B76FDF121A29433EEECEAA56C03EF9A7884",
             type: "RSA", secret: false, tint: 5,
-            auth: "partly verified"
+            auth: "partly verified",
+            certs: [{ who: "Ada Lovelace <ada@analytical.engine> (you)", detail: "partial · local · 2026-08-11" }]
         },
         {
             name: "Linus Torvalds", email: "linus@kernel.org",
             fp: "46F7D4AB3E05E2C702CC36EAFB6E80F98F8B38B02666687B9094D883138391A1",
             type: "Ed25519", secret: false, tint: 2,
-            auth: "unverified"
+            auth: "unverified",
+            certs: []
         }
     ];
 
@@ -237,23 +244,57 @@
         return "Nothing vouches for this identity yet.";
     }
 
+    function authPill(cert) {
+        if (cert.auth === "verified") {
+            return '<span class="pill pill-ok">' + icon("i-certify") + "verified</span>";
+        }
+        if (cert.auth === "partly verified") {
+            return '<span class="pill pill-warn">' + icon("i-certify") + "partly verified</span>";
+        }
+        return "";
+    }
+
     function secretPill(cert) {
         return cert.secret
             ? '<span class="pill pill-accent">' + icon("i-key") + "secret key</span>"
             : "";
     }
 
+    function metaCell(label, value) {
+        return '<div class="meta-cell"><span class="meta-k">' + esc(label) +
+            '</span><span class="meta-v">' + esc(value) + "</span></div>";
+    }
+
     var list = document.getElementById("certList");
     var details = document.getElementById("details");
     if (!list || !details) { return; }
 
+    var canCopy = !!(navigator.clipboard && typeof navigator.clipboard.writeText === "function");
+    var fpCopyTimer = null;
     var selected = 0;
 
     function renderDetails() {
         var cert = CERTS[selected];
         var root = cert.secret;
         var pills = ['<span class="pill pill-ok">valid</span>'];
+        if (cert.auth !== "unverified") { pills.push(authPill(cert)); }
         if (cert.secret) { pills.push(secretPill(cert)); }
+
+        var copyControl = canCopy
+            ? '<button class="fp-copy-label fp-copy-btn" type="button" data-fp="' + esc(cert.fp) + '" aria-label="Copy fingerprint">' +
+                icon("i-file") + '<span class="fp-copy-text">Copy</span></button>'
+            : '<span class="fp-copy-label">' + icon("i-file") + "Copy</span>";
+
+        var certListHtml = cert.certs.map(function (c) {
+            return '<div class="cert-entry">' +
+                icon("i-certify") +
+                '<div class="cert-entry-body">' +
+                    '<span class="cert-entry-who">' + esc(c.who) + "</span>" +
+                    '<span class="cert-entry-meta">' + esc(c.detail) + "</span>" +
+                "</div>" +
+            "</div>";
+        }).join("");
+
         details.innerHTML = '' +
             '<div class="details-head">' +
                 '<span class="monogram monogram-lg" aria-hidden="true" style="--tint: var(--mono-' + cert.tint + ')">' +
@@ -265,30 +306,70 @@
                 "</span>" +
             "</div>" +
             '<div class="pills">' + pills.join(" ") + "</div>" +
-            '<div class="divider"></div>' +
-            '<p class="section-label">CERTIFICATE</p>' +
-            "<dl>" +
-                fieldRow("Fingerprint", pretty(cert.fp)) +
-                fieldRow("Key ID", cert.fp.slice(0, 16)) +
-                fieldRow("Algorithm", cert.type) +
-                fieldRow("Created", CREATED) +
-                fieldRow("Expires", EXPIRES) +
-                fieldRow("Usage", "CSE") +
-                fieldRow("User IDs", cert.name + " <" + cert.email + ">") +
-            "</dl>" +
+            '<div class="details-quick">' +
+                '<span class="btn btn-primary">' + icon("i-lock") + "Encrypt to…</span>" +
+                '<span class="btn">' + icon("i-arrow-out") + "Export…</span>" +
+            "</div>" +
+            '<div class="fp-card">' +
+                '<div class="fp-head">' +
+                    '<span class="section-label">FINGERPRINT</span>' +
+                    copyControl +
+                "</div>" +
+                '<p class="fp-value">' + esc(pretty(cert.fp)) + "</p>" +
+            "</div>" +
+            '<div class="meta-card">' +
+                '<div class="meta-grid">' +
+                    metaCell("Algorithm", cert.type) +
+                    metaCell("Usage", "CSE") +
+                    metaCell("Created", CREATED) +
+                    metaCell("Expires", EXPIRES) +
+                "</div>" +
+                '<dl class="meta-rows">' +
+                    fieldRow("Key ID", cert.fp.slice(0, 16)) +
+                    fieldRow("User IDs", cert.name + " <" + cert.email + ">") +
+                "</dl>" +
+            "</div>" +
             '<div class="divider"></div>' +
             '<p class="section-label">TRUST</p>' +
             '<p class="trust-line">' + esc(trustLine(cert.auth)) + "</p>" +
-            '<span class="check' + (root ? " is-checked is-disabled" : "") + '">' +
-                '<span class="box">' + icon("i-check") + "</span>Trust root" +
-                '<span class="visually-hidden"> (' + (root ? "checked" : "unchecked") + ")</span>" +
-            "</span>" +
-            '<p class="trust-note">' +
-                (root
-                    ? "Your own keys are always trust roots."
-                    : "Certifications made by this key count as evidence.") +
-            "</p>";
+            '<div class="trust-check-group">' +
+                '<span class="check' + (root ? " is-checked is-disabled" : "") + '">' +
+                    '<span class="box">' + icon("i-check") + "</span>Trust root" +
+                    '<span class="visually-hidden"> (' + (root ? "checked" : "unchecked") + ")</span>" +
+                "</span>" +
+                '<p class="trust-note">' +
+                    (root
+                        ? "Keys you generate here are always trust roots."
+                        : "Certifications made by this key count as evidence.") +
+                "</p>" +
+            "</div>" +
+            certListHtml;
+
+        var copyBtn = details.querySelector(".fp-copy-btn");
+        if (copyBtn) {
+            copyBtn.addEventListener("click", function () {
+                navigator.clipboard.writeText(copyBtn.dataset.fp).then(function () {
+                    var use = copyBtn.querySelector("use");
+                    var text = copyBtn.querySelector(".fp-copy-text");
+                    copyBtn.classList.add("is-copied");
+                    if (use) { use.setAttribute("href", "#i-check"); }
+                    if (text) { text.textContent = "Copied"; }
+                    announce("Copied fingerprint to the clipboard.");
+                    clearTimeout(fpCopyTimer);
+                    fpCopyTimer = setTimeout(function () {
+                        copyBtn.classList.remove("is-copied");
+                        if (use) { use.setAttribute("href", "#i-file"); }
+                        if (text) { text.textContent = "Copy"; }
+                        announce("");
+                    }, 1600);
+                }, function () {
+                    announce("Could not copy. Select the fingerprint and copy it manually.");
+                });
+            });
+        }
     }
+
+    renderDetails();
 
     function select(index, focus) {
         if (index === selected && focus) {

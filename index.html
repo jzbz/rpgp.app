@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 <link rel="canonical" href="https://rpgp.app/">
 
-<meta name="theme-color" content="#131519">
+<meta name="theme-color" content="#0c0e11">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="rPGP">
@@ -45,7 +45,7 @@
         if (localStorage.getItem("rpgp-theme") === "light") {
             document.documentElement.classList.add("light");
             var m = document.querySelector('meta[name="theme-color"]');
-            if (m) { m.setAttribute("content", "#f5f6f9"); }
+            if (m) { m.setAttribute("content", "#f2f2ef"); }
         }
     } catch (e) {
         /* No storage available. The stylesheet's dark default stands. */
@@ -86,7 +86,7 @@
 <header class="site-head" id="siteHead">
   <div class="wrap head-inner">
     <a class="brand" href="./" aria-label="rPGP, home">
-      <svg class="ico ico-24" aria-hidden="true"><use href="#i-shield"/></svg>
+      <span class="brand-badge" aria-hidden="true"><svg class="ico ico-18" aria-hidden="true"><use href="#i-shield"/></svg></span>
       <span class="brand-word">rPGP</span>
     </a>
 
@@ -158,9 +158,11 @@
         <div class="win-body">
           <div class="rail">
             <div class="rail-brand">
-              <svg class="ico ico-32" aria-hidden="true"><use href="#i-shield"/></svg>
+              <span class="rail-badge" aria-hidden="true"><svg class="ico ico-20" aria-hidden="true"><use href="#i-shield"/></svg></span>
               <span class="wordmark">rPGP</span>
             </div>
+
+            <p class="section-label">KEYRING</p>
 
             <span class="rail-item is-active">
               <svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg>
@@ -195,7 +197,7 @@
               <span class="tb-spacer"></span>
               <span class="btn"><svg class="ico" aria-hidden="true"><use href="#i-arrow-in"/></svg>Import</span>
               <span class="btn"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>Look up</span>
-              <span class="btn is-disabled"><svg class="ico" aria-hidden="true"><use href="#i-arrow-out"/></svg>Export</span>
+              <span class="btn"><svg class="ico" aria-hidden="true"><use href="#i-arrow-out"/></svg>Export</span>
               <span class="btn btn-ghost btn-icon"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg></span>
               <span class="btn btn-primary"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>New key pair</span>
             </div>
@@ -209,7 +211,7 @@
                   <span class="cert-mail">ada@analytical.engine</span>
                 </span>
                 <span class="cert-meta">
-                  <span class="pills"><span class="pill pill-ok"><svg class="ico" aria-hidden="true"><use href="#i-certify"/></svg>verified</span> <span class="pill pill-accent"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg>secret key</span> <span class="pill pill-ok">valid</span></span>
+                  <span class="pills"><span class="pill pill-accent"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg>secret key</span> <span class="pill pill-ok"><svg class="ico" aria-hidden="true"><use href="#i-certify"/></svg>verified</span></span>
                   <span class="cert-caps">CSE · until 2028-08-10</span>
                 </span>
               </li>
@@ -220,7 +222,7 @@
                   <span class="cert-mail">grace@navy.mil</span>
                 </span>
                 <span class="cert-meta">
-                  <span class="pills"><span class="pill pill-ok"><svg class="ico" aria-hidden="true"><use href="#i-certify"/></svg>verified</span> <span class="pill pill-accent"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg>secret key</span> <span class="pill pill-ok">valid</span></span>
+                  <span class="pills"><span class="pill pill-accent"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg>secret key</span> <span class="pill pill-ok"><svg class="ico" aria-hidden="true"><use href="#i-certify"/></svg>verified</span></span>
                   <span class="cert-caps">CSE · until 2028-08-10</span>
                 </span>
               </li>
@@ -231,7 +233,7 @@
                   <span class="cert-mail">alan@bletchley.uk</span>
                 </span>
                 <span class="cert-meta">
-                  <span class="pills"><span class="pill pill-ok"><svg class="ico" aria-hidden="true"><use href="#i-certify"/></svg>verified</span> <span class="pill pill-ok">valid</span></span>
+                  <span class="pills"><span class="pill pill-ok"><svg class="ico" aria-hidden="true"><use href="#i-certify"/></svg>verified</span></span>
                   <span class="cert-caps">CSE · until 2028-08-10</span>
                 </span>
               </li>
@@ -242,7 +244,7 @@
                   <span class="cert-mail">barbara@substitution.org</span>
                 </span>
                 <span class="cert-meta">
-                  <span class="pills"><span class="pill pill-ok"><svg class="ico" aria-hidden="true"><use href="#i-certify"/></svg>verified</span> <span class="pill pill-ok">valid</span></span>
+                  <span class="pills"><span class="pill pill-ok"><svg class="ico" aria-hidden="true"><use href="#i-certify"/></svg>verified</span></span>
                   <span class="cert-caps">CSE · until 2028-08-10</span>
                 </span>
               </li>
@@ -253,7 +255,7 @@
                   <span class="cert-mail">katherine@nasa.gov</span>
                 </span>
                 <span class="cert-meta">
-                  <span class="pills"><span class="pill pill-ok"><svg class="ico" aria-hidden="true"><use href="#i-certify"/></svg>verified</span> <span class="pill pill-ok">valid</span></span>
+                  <span class="pills"><span class="pill pill-ok"><svg class="ico" aria-hidden="true"><use href="#i-certify"/></svg>verified</span></span>
                   <span class="cert-caps">CSE · until 2028-08-10</span>
                 </span>
               </li>
@@ -264,7 +266,7 @@
                   <span class="cert-mail">radia@spanning.tree</span>
                 </span>
                 <span class="cert-meta">
-                  <span class="pills"><span class="pill pill-warn"><svg class="ico" aria-hidden="true"><use href="#i-certify"/></svg>partly verified</span> <span class="pill pill-ok">valid</span></span>
+                  <span class="pills"><span class="pill pill-warn"><svg class="ico" aria-hidden="true"><use href="#i-certify"/></svg>partly verified</span></span>
                   <span class="cert-caps">CSE · until 2028-08-10</span>
                 </span>
               </li>
@@ -275,7 +277,7 @@
                   <span class="cert-mail">linus@kernel.org</span>
                 </span>
                 <span class="cert-meta">
-                  <span class="pills"><span class="pill pill-ok">valid</span></span>
+                  <span class="pills"><span class="row-valid"><span class="valid-dot" aria-hidden="true"></span>valid</span></span>
                   <span class="cert-caps">CSE · until 2028-08-10</span>
                 </span> <span class="visually-hidden">not authenticated</span>
               </li>
@@ -290,25 +292,40 @@
                   </div>
                   <div class="pills">
                     <span class="pill pill-ok">valid</span>
+                    <span class="pill pill-ok"><svg class="ico" aria-hidden="true"><use href="#i-certify"/></svg>verified</span>
                     <span class="pill pill-accent"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg>secret key</span>
                   </div>
-                  <div class="divider"></div>
-                  <p class="section-label">CERTIFICATE</p>
-                  <dl>
-                    <div class="field-row"><dt>Fingerprint</dt><dd class="mono">4E34 2E8E FC1F 755F F26F 9296 4285 1AE3 2ED6 D571 D110 9414 3039 6EE2 31C6 789D</dd></div>
-                    <div class="field-row"><dt>Key ID</dt><dd class="mono">4E342E8EFC1F755F</dd></div>
-                    <div class="field-row"><dt>Algorithm</dt><dd class="mono">Ed25519</dd></div>
-                    <div class="field-row"><dt>Created</dt><dd class="mono">2026-08-11</dd></div>
-                    <div class="field-row"><dt>Expires</dt><dd class="mono">2028-08-10</dd></div>
-                    <div class="field-row"><dt>Usage</dt><dd class="mono">CSE</dd></div>
-                    <div class="field-row"><dt>User IDs</dt><dd class="mono">Ada Lovelace &lt;ada@analytical.engine&gt;</dd></div>
-                  </dl>
+                  <div class="details-quick">
+                    <span class="btn btn-primary"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>Encrypt to…</span>
+                    <span class="btn"><svg class="ico" aria-hidden="true"><use href="#i-arrow-out"/></svg>Export…</span>
+                  </div>
+                  <div class="fp-card">
+                    <div class="fp-head">
+                      <span class="section-label">FINGERPRINT</span>
+                      <span class="fp-copy-label"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>Copy</span>
+                    </div>
+                    <p class="fp-value">4E34 2E8E FC1F 755F F26F 9296 4285 1AE3 2ED6 D571 D110 9414 3039 6EE2 31C6 789D</p>
+                  </div>
+                  <div class="meta-card">
+                    <div class="meta-grid">
+                      <div class="meta-cell"><span class="meta-k">Algorithm</span><span class="meta-v">Ed25519</span></div>
+                      <div class="meta-cell"><span class="meta-k">Usage</span><span class="meta-v">CSE</span></div>
+                      <div class="meta-cell"><span class="meta-k">Created</span><span class="meta-v">2026-08-11</span></div>
+                      <div class="meta-cell"><span class="meta-k">Expires</span><span class="meta-v">2028-08-10</span></div>
+                    </div>
+                    <dl class="meta-rows">
+                      <div class="field-row"><dt>Key ID</dt><dd class="mono">4E342E8EFC1F755F</dd></div>
+                      <div class="field-row"><dt>User IDs</dt><dd class="mono">Ada Lovelace &lt;ada@analytical.engine&gt;</dd></div>
+                    </dl>
+                  </div>
                   <div class="divider"></div>
                   <p class="section-label">TRUST</p>
                   <p class="trust-line">The web of trust confirms this identity.</p>
-                  <span class="check is-checked is-disabled">
-                    <span class="box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Trust root<span class="visually-hidden"> (checked)</span></span>
-                  <p class="trust-note">Your own keys are always trust roots.</p>
+                  <div class="trust-check-group">
+                    <span class="check is-checked is-disabled">
+                      <span class="box"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>Trust root<span class="visually-hidden"> (checked)</span></span>
+                    <p class="trust-note">Keys you generate here are always trust roots.</p>
+                  </div>
               </div>
             </div>
 
@@ -683,8 +700,10 @@
 <footer class="colophon">
   <div class="wrap colophon-inner">
     <div class="colophon-brand">
-      <svg class="ico ico-32" aria-hidden="true"><use href="#i-shield"/></svg>
-      <span class="wordmark">rPGP</span>
+      <div class="colophon-lockup">
+        <span class="brand-badge brand-badge-md" aria-hidden="true"><svg class="ico ico-20" aria-hidden="true"><use href="#i-shield"/></svg></span>
+        <span class="wordmark">rPGP</span>
+      </div>
       <p>An OpenPGP certificate manager for Linux, macOS and Windows.</p>
     </div>
 

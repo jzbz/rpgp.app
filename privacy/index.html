@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
 <link rel="canonical" href="https://rpgp.app/privacy/">
 
-<meta name="theme-color" content="#131519">
+<meta name="theme-color" content="#0c0e11">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="rPGP">
@@ -41,7 +41,7 @@
         if (localStorage.getItem("rpgp-theme") === "light") {
             document.documentElement.classList.add("light");
             var m = document.querySelector('meta[name="theme-color"]');
-            if (m) { m.setAttribute("content", "#f5f6f9"); }
+            if (m) { m.setAttribute("content", "#f2f2ef"); }
         }
     } catch (e) {
         /* No storage available. The stylesheet's dark default stands. */
@@ -65,7 +65,7 @@
 <header class="site-head" id="siteHead">
   <div class="wrap head-inner">
     <a class="brand" href="../" aria-label="rPGP, home">
-      <svg class="ico ico-24" aria-hidden="true"><use href="#i-shield"/></svg>
+      <span class="brand-badge" aria-hidden="true"><svg class="ico ico-18" aria-hidden="true"><use href="#i-shield"/></svg></span>
       <span class="brand-word">rPGP</span>
     </a>
 
@@ -892,8 +892,10 @@ https://example.org/.well-known/openpgpkey/hu/&lt;hash&gt;?l=alice</pre>
 <footer class="colophon">
   <div class="wrap colophon-inner">
     <div class="colophon-brand">
-      <svg class="ico ico-32" aria-hidden="true"><use href="#i-shield"/></svg>
-      <span class="wordmark">rPGP</span>
+      <div class="colophon-lockup">
+        <span class="brand-badge brand-badge-md" aria-hidden="true"><svg class="ico ico-20" aria-hidden="true"><use href="#i-shield"/></svg></span>
+        <span class="wordmark">rPGP</span>
+      </div>
       <p>An OpenPGP certificate manager for Linux, macOS and Windows.</p>
     </div>
 
