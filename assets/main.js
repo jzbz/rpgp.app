@@ -100,6 +100,45 @@
         onScroll();
     }
 
+    /* Install method tabs: hidden in HTML so JS-off readers see every pane. */
+    document.querySelectorAll(".install-switcher").forEach(function (switcher) {
+        var tablist = switcher.querySelector(".install-tabs");
+        if (!tablist) { return; }
+        var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+        var panes = tabs.map(function (tab) {
+            return document.getElementById(tab.getAttribute("aria-controls"));
+        });
+        if (!tabs.length) { return; }
+
+        function activate(index, focus) {
+            tabs.forEach(function (tab, i) {
+                var on = i === index;
+                tab.setAttribute("aria-selected", String(on));
+                tab.tabIndex = on ? 0 : -1;
+                if (panes[i]) { panes[i].hidden = !on; }
+            });
+            if (focus) { tabs[index].focus(); }
+        }
+
+        tablist.hidden = false;
+        activate(0, false);
+
+        tabs.forEach(function (tab, index) {
+            tab.addEventListener("click", function () { activate(index, false); });
+            tab.addEventListener("keydown", function (event) {
+                var next = null;
+                if (event.key === "ArrowRight") { next = (index + 1) % tabs.length; }
+                else if (event.key === "ArrowLeft") { next = (index - 1 + tabs.length) % tabs.length; }
+                else if (event.key === "Home") { next = 0; }
+                else if (event.key === "End") { next = tabs.length - 1; }
+                if (next !== null) {
+                    event.preventDefault();
+                    activate(next, true);
+                }
+            });
+        });
+    });
+
     /* Copy affordance, lifted from the app's FieldRow: the glyph swaps to a
        tick tinted --ok and holds for 1600ms. */
     var copyStatus = document.getElementById("copy-status");

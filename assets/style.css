@@ -1412,6 +1412,45 @@ code {
 
 .divider-spaced { margin: var(--s6) 0; }
 
+.install-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px;
+    margin-top: var(--s5);
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    background: var(--surface-sunken);
+}
+.band-sunken .install-tabs { background: var(--bg); }
+:root.light .band-sunken .install-tabs { border-color: var(--border-strong); }
+.install-tabs [role="tab"] {
+    height: 30px;
+    padding: 0 var(--s3);
+    border: 0;
+    border-radius: calc(var(--r-sm) - 2px);
+    background: transparent;
+    color: var(--text-dim);
+    font: inherit;
+    font-size: var(--t-sm);
+    font-weight: var(--w-medium);
+    cursor: pointer;
+    transition: background-color var(--fast), color var(--fast);
+}
+.install-tabs [role="tab"]:hover { color: var(--text); background: var(--hover); }
+.install-tabs [role="tab"][aria-selected="true"] {
+    background: var(--surface-alt);
+    color: var(--text);
+}
+:root.light .band-sunken .install-tabs [role="tab"][aria-selected="true"] {
+    background: var(--surface);
+    color: var(--text);
+}
+.install-tabs:not([hidden]) ~ .install-pane > .note:first-child { margin-top: var(--s3); }
+.install-tabs[hidden],
+.install-pane[hidden] { display: none !important; }
+
 /* Footer links, sitting to the right of the brand. */
 .colophon-links { display: flex; flex-wrap: wrap; gap: var(--s5); margin-left: auto; font-size: var(--t-sm); }
 .colophon-links a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--text-dim); }
